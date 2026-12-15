@@ -100,6 +100,7 @@ export interface GeneratorState {
   turretStyle?: string;
   turretRoofStyle?: string;
   timberPreset?: string;
+  timberColor?: string;
   plasterColor?: string;
   plasterColor2?: string;
   stoneColor?: string;
@@ -175,6 +176,7 @@ export function normalizeLegacyState(input: LegacyGeneratorStateInput | null | u
     turretStyle: toStringValue(state.turretStyle, 'parapet_figure'),
     turretRoofStyle: normalizeSelectValue(state.turretRoofStyle, turretRoofOptions, 'pointed'),
     timberPreset: toStringValue(state.timberPreset, 'custom'),
+    timberColor: typeof state.timberColor === 'string' && /^#[\da-f]{6}$/i.test(state.timberColor) ? state.timberColor : undefined,
     plasterColor: toStringValue(state.plasterColor, '#fdfbf7'),
     plasterColor2: toStringValue(state.plasterColor2, '#eed4a4'),
     stoneColor: toStringValue(state.stoneColor, '#b0b2bf'),
@@ -198,11 +200,30 @@ export function normalizeCameraState(input: unknown): CameraState {
 }
 
 export function parseGeneratorStateJson(json: string): GeneratorState {
-  return normalizeLegacyState(JSON.parse(json) as Partial<GeneratorState>);
+  const parsed: unknown = JSON.parse(json);
+  if (!isRecord(parsed)) throw new TypeError('An editor configuration must be a JSON object.');
+  for (const [key, limit] of [['floors', 10], ['gables', 5]] as const) {
+    const entries = parsed[key];
+    if (entries !== undefined && (!Array.isArray(entries) || entries.length > limit || !entries.every(isRecord))) {
+      throw new TypeError(`Invalid ${key} in editor configuration.`);
+    }
+  }
+  if (parsed.cam !== undefined && !isRecord(parsed.cam)) throw new TypeError('Invalid camera configuration.');
+  return normalizeLegacyState(parsed as LegacyGeneratorStateInput);
 }
 
 export function serializeGeneratorState(state: Partial<GeneratorState>): string {
   return JSON.stringify(normalizeLegacyState(state), null, 2);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function toBoundedNumericString(value: unknown, fallback: string, min: number, max: number): string {
+  if (typeof value !== 'number' && (typeof value !== 'string' || !/^[-+]?\d+(?:\.\d+)?$/.test(value))) return fallback;
+  const number = Number(value);
+  return Number.isFinite(number) && number >= min && number <= max ? String(number) : fallback;
 }
 
 function toFiniteNumber(value: unknown, fallback: number): number {
@@ -215,10 +236,10 @@ function normalizeFloorState(input: Partial<FloorState>): FloorState {
     ...input,
     style: toStringValue(input.style, 'frame'),
     material: normalizeSelectValue(input.material, floorMaterialOptions, 'plaster'),
-    height: toStringValue(input.height, '1.7'),
-    overhang: toStringValue(input.overhang, '0'),
-    decorH: toStringValue(input.decorH, '30'),
-    arches: toStringValue(input.arches, '4'),
+    height: toBoundedNumericString(input.height, '1.7', 0.5, 6),
+    overhang: toBoundedNumericString(input.overhang, '0', 0, 200),
+    decorH: toBoundedNumericString(input.decorH, '30', 10, 150),
+    arches: toBoundedNumericString(input.arches, '4', 1, 12),
     archType: normalizeSelectValue(input.archType, archShapeOptions, 'round'),
     turret: toStringValue(input.turret, 'none'),
     oriel: toStringValue(input.oriel, 'none'),
@@ -234,10 +255,10 @@ function normalizeGableState(input: Partial<GableState>): GableState {
     shape: normalizeSelectValue(input.shape, gableShapeOptions, 'gable'),
     mat: normalizeSelectValue(input.mat, gableMaterialOptions, 'plaster'),
     style: toStringValue(input.style, 'timber_frame_classic'),
-    pitch: toStringValue(input.pitch, '1.2'),
-    steps: toStringValue(input.steps, '5'),
-    stepHeight: toStringValue(input.stepHeight ?? input.stepH, '0.95'),
-    tiers: toStringValue(input.tiers, '2')
+    pitch: toBoundedNumericString(input.pitch, '1.2', 0.5, 2.5),
+    steps: toBoundedNumericString(input.steps, '5', 1, 12),
+    stepHeight: toBoundedNumericString(input.stepHeight ?? input.stepH, '0.95', 0.1, 1.5),
+    tiers: toBoundedNumericString(input.tiers, '2', 1, 4)
   };
 }
 
