@@ -1,10 +1,21 @@
 # TimberGrid Studio
 
-[Open the editor](https://brajesh31-dev.github.io/timbergrid-studio/) · [Source](https://github.com/brajesh31-dev/timbergrid-studio) · [Report an issue](https://github.com/brajesh31-dev/timbergrid-studio/issues)
+![TimberGrid elevation sheet showing the rhythm of roof, braces and infill](docs/visuals/elevation-sheet.svg)
+
+[Open the editor](https://brajesh31-dev.github.io/timbergrid-studio/) · [Documentation hub](docs/README.md) · [Source](https://github.com/brajesh31-dev/timbergrid-studio) · [Report an issue](https://github.com/brajesh31-dev/timbergrid-studio/issues)
 
 **Draft a half-timber facade, work through variations, and take the drawing with you.** TimberGrid Studio is an English-language, browser-native Canvas editor by [Brajesh Kumar](https://github.com/brajesh31-dev). Use it to compare bracing, roof silhouettes, openings, masonry, and paint before developing a concept further. No account is required. Use JSON to continue editing and PNG to share a finished view.
 
 ![The editor with a timber-frame house and its design controls](public/screenshot.jpg)
+
+| Try it | What to look for |
+| --- | --- |
+| [Full studio](https://brajesh31-dev.github.io/timbergrid-studio/) | Compose a facade, inspect the details, and save editable JSON or a PNG. |
+| [Basic framing demo](https://brajesh31-dev.github.io/timbergrid-studio/Demo-1.html) | Explore the frame and silhouette in a smaller example. |
+| [Advanced demo](https://brajesh31-dev.github.io/timbergrid-studio/Demo-2.html) | See a separate, more detailed composition with its own controls. |
+
+[![Verify TimberGrid](https://github.com/brajesh31-dev/timbergrid-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/brajesh31-dev/timbergrid-studio/actions/workflows/ci.yml)
+[![Deploy TimberGrid Studio](https://github.com/brajesh31-dev/timbergrid-studio/actions/workflows/pages.yml/badge.svg)](https://github.com/brajesh31-dev/timbergrid-studio/actions/workflows/pages.yml)
 
 ## Contents
 
@@ -97,13 +108,14 @@ The [Pages workflow](.github/workflows/pages.yml) tests and deploys the build af
 
 ## Documentation
 
-- [Architecture and flowcharts](docs/architecture.md) for the draw loop, Pages flow and safe refactoring.
-- [Project format and compatibility](docs/project-format.md) for JSON exports and migrations.
-- [Accessibility](docs/accessibility.md) for controls, current limits and testing.
-- [Troubleshooting](docs/troubleshooting.md) for Canvas, JSON, PNG and local-preview failures.
-- [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), and [Privacy](docs/privacy.md) for feedback, maintenance, and local files.
-- [Changelog](CHANGELOG.md) for changes and current version context.
-- [Licensing and attribution](docs/licensing-attribution.md) and the [v0.7 refactor handoff](docs/handoff-v0.7-refactor.md) for context.
+| Topic | Guide |
+| --- | --- |
+| Start a draft and compare alternatives | [Documentation hub](docs/README.md) · [Design workflow](docs/design-workflow.md) |
+| Understand the draw pipeline and safe data exchange | [Architecture and flowcharts](docs/architecture.md) · [Project format](docs/project-format.md) |
+| Use the editor and resolve common problems | [Accessibility](docs/accessibility.md) · [Troubleshooting](docs/troubleshooting.md) |
+| Verify builds and publish Pages | [Testing](docs/testing.md) · [Deployment](docs/deployment.md) · [Changelog](CHANGELOG.md) |
+| Maintain the project and handle files responsibly | [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) · [Privacy](docs/privacy.md) |
+| Review scope, licensing and history | [Roadmap](ROADMAP.md) · [Licensing and attribution](docs/licensing-attribution.md) · [Reference checklist](docs/project-checklist.md) · [v0.7 refactor handoff](docs/handoff-v0.7-refactor.md) |
 
 ## License and limitations
 
