@@ -1,0 +1,17 @@
+name: Documentation issue
+description: Report a missing step, incorrect option, or broken link
+title: "Docs: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Guide URL or part of the editor
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What was inaccurate or missing?
+      description: Include version and actual behavior. Please do not upload private plans.
+    validations:
+      required: true
