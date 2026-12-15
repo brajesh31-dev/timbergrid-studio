@@ -47,3 +47,23 @@ The Vite base path is a deploy contract. The Pages site and preview both serve t
 ## Verification boundaries
 
 A unit test can prove compatibility rules or accepted options. It cannot prove a browser can render a canvas or download a file. Browser smoke is responsible for those behaviors. Neither check guarantees visual parity across every Canvas renderer; record the browser and device when giving visual QA evidence.
+
+## Draw and export in the editor
+
+```mermaid
+sequenceDiagram
+    actor User as Designer
+    participant UI as Editor controls
+    participant Runtime as Canvas runtime
+    participant File as Browser download
+    User->>UI: Adjust a bay, gable or finish
+    UI->>Runtime: Read controls and redraw
+    User->>UI: Save image
+    UI->>Runtime: Draw at bounded export scale
+    Runtime->>File: PNG of the composed elevation
+    Runtime->>Runtime: Restore the working camera and view
+    User->>UI: Export project
+    UI->>File: JSON state and camera settings
+```
+
+Prefer model validation before manipulating the DOM or canvas. The JSON path serializes accepted controls, whereas PNG uses the rendered composition and cannot reconstruct the controls. Unit tests should exercise the former and browser checks the latter. Refer to the [design workflow](design-workflow.md) for the user-visible handoff and [Testing](testing.md) for repeatable evidence. Changing SVG or Markdown in the repository docs does not necessitate a new application build; when only docs change, the generated HTML and assets should be unchanged.
