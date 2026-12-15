@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Brajesh Kumar">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Design timber-frame facades in your browser and export PNG images or editable JSON files.">
+    <meta property="og:title" content="TimberGrid Studio">
+    <meta property="og:description" content="Design timber-frame facades in your browser and export PNG images or editable JSON files.">
+    <meta property="og:url" content="https://brajesh31-dev.github.io/timbergrid-studio/">
+    <meta property="og:image" content="https://brajesh31-dev.github.io/timbergrid-studio/screenshot.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>TimberGrid Studio v0.8</title>
+    <link rel="canonical" href="https://brajesh31-dev.github.io/timbergrid-studio/" />
+  <script type="module" crossorigin src="/timbergrid-studio/assets/index-DxHIdrlK.js"></script>
+  <link rel="stylesheet" crossorigin href="/timbergrid-studio/assets/index-BRLRmIZs.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+    <header class="app-header bg-slate-900 text-slate-100 shadow py-2 px-4 border-b-[3px] border-emerald-500 z-20 flex-shrink-0">
+        <div class="header-brand min-w-0">
+            <div class="header-brand-chip">
+                <h1>TimberGrid Studio v0.8</h1>
+            </div>
+        </div>
+        <div class="header-camera flex items-center gap-2 bg-slate-800 p-1 rounded border border-slate-700">
+            <label class="text-[14px] text-slate-300 ml-1" title="Zoom">🔍</label>
+            <input type="range" id="camZoomSlider" min="0.1" max="5" step="0.05" value="1" class="w-16">
+            <div class="w-px h-4 bg-slate-600 hidden sm:block"></div>
+            <label class="text-[14px] text-slate-300 ml-1" title="Pan X">↔️</label>
+            <input type="range" id="camPanXSlider" min="-1000" max="1000" step="5" value="0" class="w-16">
+            <label class="text-[14px] text-slate-300 ml-1" title="Pan Y">↕️</label>
+            <input type="range" id="camPanYSlider" min="-1000" max="1000" step="5" value="0" class="w-16">
+            <button id="btnResetCam" class="text-[10px] bg-slate-600 hover:bg-slate-500 text-white px-1.5 py-0.5 rounded transition-colors ml-1">Reset</button>
+        </div>
+        <div class="header-palette flex items-center gap-2 bg-slate-800 p-1 rounded border border-slate-700">
+            <select id="colorPreset" class="bg-slate-700 text-white border border-slate-500 text-[12px] rounded px-1.5 py-0.5 font-bold cursor-pointer outline-none">
+                <option value="default">🎨 Timber: brown</option>
+                <option value="yellow">🎨 Timber: yellow</option>
+                <option value="green">🎨 Timber: green</option>
+                <option value="red">🎨 Timber: red</option>
+                <option value="teal" selected>🎨 Timber: teal</option>
+                <option value="lilac">🎨 Timber: lilac</option>
+                <option value="rose">🎨 Timber: pale rose</option>
+                <option value="custom">🎨 Timber: custom…</option>
+            </select>
+            <input type="color" id="customTimber" value="#1e404f" class="h-6 w-6 p-0 border-0 rounded cursor-pointer bg-transparent hidden">
+            <div class="w-px h-4 bg-slate-600"></div>
+            <label class="text-[12px] font-bold text-slate-200 cursor-pointer flex items-center gap-1" title="Render 1">
+                <span class="header-palette-label">Render 1:</span> <input type="color" id="customPlaster" value="#fdfbf7" aria-label="Render 1" class="h-6 w-6 p-0 border-0 rounded cursor-pointer bg-transparent">
+            </label>
+            <div class="w-px h-4 bg-slate-600"></div>
+            <label class="text-[12px] font-bold text-slate-200 cursor-pointer flex items-center gap-1" title="Second render colour for storeys">
+                <span class="header-palette-label">Render 2:</span> <input type="color" id="customPlaster2" value="#e2d5c3" aria-label="Render 2" class="h-6 w-6 p-0 border-0 rounded cursor-pointer bg-transparent">
+            </label>
+            <div class="w-px h-4 bg-slate-600"></div>
+            <label class="text-[12px] font-bold text-slate-200 cursor-pointer flex items-center gap-1" title="Stone">
+                <span class="header-palette-label">Stone:</span> <input type="color" id="customStone" value="#94a3b8" aria-label="Stone" class="h-6 w-6 p-0 border-0 rounded cursor-pointer bg-transparent">
+            </label>
+            <div class="w-px h-4 bg-slate-600"></div>
+            <label class="text-[12px] font-bold text-slate-200 cursor-pointer flex items-center gap-1" title="Gable">
+                <span class="header-palette-label">Gable:</span> <input type="color" id="customGable" value="#fdfbf7" aria-label="Gable" class="h-6 w-6 p-0 border-0 rounded cursor-pointer bg-transparent">
+            </label>
+            <div class="w-px h-4 bg-slate-600"></div>
+            <label class="text-[12px] font-bold text-slate-200 cursor-pointer flex items-center gap-1" title="Tower">
+                <span class="header-palette-label">Tower:</span> <input type="color" id="customTurret" value="#fdfbf7" aria-label="Tower" class="h-6 w-6 p-0 border-0 rounded cursor-pointer bg-transparent">
+            </label>
+            <div class="w-px h-4 bg-slate-600"></div>
+            <label class="text-[12px] font-bold text-slate-200 cursor-pointer flex items-center gap-1" title="Cross-gable">
+                <span class="header-palette-label">Cross-gable:</span> <input type="color" id="customDormer" value="#fdfbf7" aria-label="Cross-gable" class="h-6 w-6 p-0 border-0 rounded cursor-pointer bg-transparent">
+            </label>
+            <div class="w-px h-4 bg-slate-600"></div>
+            <label class="text-[12px] font-bold text-slate-200 cursor-pointer flex items-center gap-1" title="Roof">
+                <span class="header-palette-label">Roof:</span> <input type="color" id="customTurretRoof" value="#475569" aria-label="Roof" class="h-6 w-6 p-0 border-0 rounded cursor-pointer bg-transparent">
+            </label>
+        </div>
+        <div class="header-actions flex gap-2">
+            <button id="btnExportImg" aria-label="Save image" title="Save image" class="bg-blue-600 hover:bg-blue-500 text-xs rounded px-2 py-1 font-bold text-white transition-colors">🖼️ <span class="header-action-label">Save image</span></button>
+            <button id="btnExport" aria-label="Export" title="Export" class="bg-emerald-600 hover:bg-emerald-500 text-xs rounded px-2 py-1 font-bold text-white transition-colors">↓ <span class="header-action-label">Export</span></button>
+            <label aria-label="Import" title="Import" class="bg-amber-600 hover:bg-amber-500 text-xs rounded px-2 py-1 font-bold text-white cursor-pointer transition-colors">
+                ↑ <span class="header-action-label">Import</span> <input type="file" id="btnImport" accept=".json" aria-label="Import" class="hidden">
+            </label>
+        </div>
+    </header>
+    <div class="flex flex-1 overflow-hidden">
+    <aside id="sidebar" class="w-[720px] min-w-[320px] bg-white overflow-y-auto p-3 shadow-sm z-10 flex-shrink-0">
+        <div class="flex flex-wrap gap-4 items-start">
+            <div class="flex-[5] min-w-[280px] grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-3 items-start content-start">
+                <div class="border border-amber-200 bg-amber-50/30 p-2 rounded-lg border-l-4 border-l-amber-500 shadow-sm col-span-full">
+                    <div class="flex items-center justify-between mb-2 pb-1 border-b border-amber-100">
+                        <label class="text-[11px] font-bold uppercase text-amber-800">Grid</label>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 mb-3 pb-3 border-b border-amber-100/50">
+                        <div>
+                            <label class="control-label"><span>Storeys</span><span id="rowsVal" class="control-value">4</span></label>
+                            <input type="range" id="paramRows" min="1" max="10" value="4" class="w-full">
+                            <div class="grid grid-cols-2 gap-1 mt-1">
+                                <button id="btnAddFloorBottom" class="bg-slate-200 hover:bg-slate-300 text-[10px] font-bold text-slate-600 py-0.5 rounded transition-colors" title="Insert storey below (new ground floor)">+ Below</button>
+                                <button id="btnAddFloorTop" class="bg-slate-200 hover:bg-slate-300 text-[10px] font-bold text-slate-600 py-0.5 rounded transition-colors" title="Add storey above">+ Above</button>
+                                <button id="btnRemoveFloorBottom" class="bg-red-100 hover:bg-red-200 text-[10px] font-bold text-red-700 py-0.5 rounded transition-colors" title="Delete ground floor">- Below</button>
+                                <button id="btnRemoveFloorTop" class="bg-red-100 hover:bg-red-200 text-[10px] font-bold text-red-700 py-0.5 rounded transition-colors" title="Delete top storey">- Above</button>
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <label class="control-label"><span>Infill bays</span><span id="colsVal" class="control-value">10</span></label>
+                            <input type="range" id="paramCols" min="2" max="16" step="1" value="10" class="w-full">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-[repeat(auto-fit,minmax(110px,1fr))] gap-x-4 gap-y-3">
+                        <div>
+                            <label class="control-label"><span>Timber thickness (px)</span><span id="thickVal" class="control-value">8</span></label>
+                            <input type="range" id="paramThick" min="3" max="24" value="7" class="w-full">
+                        </div>
+                        <div>
+                            <label class="control-label"><span>Grid irregularity</span><span id="asymVal" class="control-value">0.1</span></label>
+                            <input type="range" id="paramAsym" min="-1" max="1" step="0.1" value="0.1" class="w-full">
+                        </div>
+                        <div>
+                            <label class="control-label"><span>Weathering</span><span id="warpVal" class="control-value">0</span></label>
+                            <input type="range" id="paramWarp" min="0" max="50" step="1" value="0" class="w-full">
+                        </div>
+                        <div>
+                            <label class="control-label text-pink-700" title="Add historic inscriptions, vines and carvings"><span>Decorative carving</span><span id="decorGlobalVal" class="control-value">0%</span></label>
+                            <input type="range" id="paramGlobalDecor" min="0" max="100" step="5" value="0" class="w-full">
+                        </div>
+                        <div class="mt-1">
+                            <div class="flex items-center gap-2 mb-1"><button id="btnRandomize" class="flex-none w-[115px] flex flex-col items-center justify-center border border-red-400 bg-red-50 hover:bg-red-100 rounded py-0.5 transition-all shadow-sm group mx-1 shrink-0">
+        <span class="text-red-700 font-bold text-xs group-hover:scale-110 transition-transform leading-tight">🎲 Randomise</span>
+        <span class="text-[7px] text-red-500 font-bold uppercase mt-px leading-none">replaces design</span>
+    </button>
+    <button id="btnResetMinimal" onclick="loadState(BASE_HOUSE_CONFIG)" class="flex-none w-[115px] flex flex-col items-center justify-center border border-blue-300 bg-blue-50 hover:bg-blue-100 rounded py-0.5 transition-all shadow-sm group mx-1 shrink-0">
+        <span class="text-blue-700 font-bold text-xs group-hover:scale-110 transition-transform leading-tight">🌱 Base house</span>
+        <span class="text-[7px] text-blue-500 font-bold uppercase mt-px leading-none">reset to zero</span>
+    </button></div>
+                            <input type="hidden" id="paramDecorScheme" value="hist1">
+                        </div>
+                                            </div>
+                </div>
+                <div class="border border-indigo-200 bg-indigo-50/30 p-2 rounded-lg border-l-4 border-l-indigo-500 shadow-sm">
+                    <div class="flex items-center justify-between mb-2 pb-1 border-b border-indigo-100">
+                        <label class="text-[11px] font-bold uppercase text-indigo-800">Tower details</label>
+                    </div>
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-3">
+                        <div class="col-span-2">
+                            <label class="control-label"><span>Tower width</span><span id="turretWVal" class="control-value">1.4x</span></label>
+                            <input type="range" id="paramTurretW" min="0.5" max="2.5" step="0.1" value="1.4" class="w-full">
+                        </div>
+                        <div>
+                            <label class="control-label">Tower type</label>
+                            <select id="paramTurretStyle" class="floor-select m-0"></select>
+                        </div>
+                        <div>
+                            <label class="control-label">Tower roof</label>
+                            <select id="paramTurretRoofStyle" class="floor-select m-0">
+                                <option value="pointed" selected>Pointed</option>
+                                <option value="low">Low pyramidal roof</option>
+                                <option value="jerkinhead">Jerkinhead roof</option>
+                                <option value="baroque">Onion dome / Baroque</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-blue-200 bg-blue-50/30 p-2 rounded-lg border-l-4 border-l-blue-500 shadow-sm">
+                    <div class="flex items-center justify-between mb-2 pb-1 border-b border-blue-100">
+                        <label class="text-[11px] font-bold uppercase text-blue-800">Windows</label>
+                    </div>
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-3">
+                        <div>
+                            <label class="control-label"><span>Window density</span><span id="windowDVal" class="control-value">60%</span></label>
+                            <input type="range" id="paramWindowD" min="0" max="100" step="5" value="60" class="w-full">
+                            <div class="flex items-center gap-1.5 mt-1.5">
+                                <input type="checkbox" id="paramWinFrame" checked class="cursor-pointer">
+                                <label for="paramWinFrame" class="text-[10px] text-blue-900 font-semibold cursor-pointer leading-none mt-0.5 hover:text-blue-700 transition-colors">Structural frames</label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="control-label text-sky-700"><span>Size variation</span><span id="winRandomVal" class="control-value">0%</span></label>
+                            <input type="range" id="paramWinRandom" min="0" max="60" step="5" value="0" class="w-full">
+                        </div>
+                        <div class="col-span-2 pt-1 border-t border-blue-100/50 mt-1 grid grid-cols-2 gap-2">
+<div>
+<label class="control-label text-blue-700"><span>Glazing-bar thickness</span><span id="winMuntinsThickVal" class="control-value">40%</span></label>
+                            <input type="range" id="paramWinMuntinsThick" min="10" max="100" step="5" value="40" class="w-full">
+</div>
+<div>
+<label class="control-label text-blue-700"><span>Pattern scale</span><span id="winPatternScaleVal" class="control-value">100%</span></label>
+<input type="range" id="paramWinPatternScale" min="30" max="300" step="10" value="100" class="w-full">
+</div>
+                        </div>
+                        <div class="col-span-2 grid grid-cols-2 gap-2 border-t border-blue-100 pt-2 mt-1">
+                            <div>
+                                <label class="control-label">Shape</label>
+                                <select id="paramWinStyle" class="floor-select m-0 font-bold text-blue-900">
+                                    <option value="square" selected>Rectangular</option>
+                                    <option value="round_arch">Round arch</option>
+                                    <option value="pointed_arch">Pointed arch</option>
+                                    <option value="segmental_arch">Segmental arch</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="control-label">Glazing bars</label>
+                                <select id="paramWinMuntins" class="floor-select m-0 text-blue-900 font-bold">
+                                    <option value="cross">Cross (+)</option>
+                                    <option value="mullion">Central mullion (|)</option>
+                                    <option value="horizontal_bar">Horizontal bar (-)</option>
+                                    <option value="t_form">T pattern (T)</option>
+                                    <option value="grid">Grid (#)</option>
+                                    <option value="diamonds">Diamond leaded glass</option>
+                                    <option value="crown_glass">Crown glass panes</option>
+                                    <option value="semicircle">Semicircle (scalloped)</option>
+                                    <option value="mix" selected>🎲 Mix (historic)</option>
+                                    <option value="mix_modern">🎲 Mix (modern: cross/mullion/T)</option>
+                                    <option value="none">None</option>
+                                </select>
+                            </div>
+                            <div class="col-span-2">
+                                <label class="control-label">Glass / light</label>
+                                <select id="paramWinGlass" class="floor-select m-0">
+                                    <option value="clear" selected>Clear (standard)</option>
+                                    <option value="historic_glass">Historic glass (green tint)</option>
+                                    <option value="evening">Lit (warm yellow)</option>
+                                    <option value="dark">Night (dark blue)</option>
+                                </select>
+                            </div>
+                            <div class="col-span-2 grid grid-cols-2 gap-2 border-t border-blue-100 pt-2 mt-1">
+                                <div>
+                                    <label class="control-label">Shutters</label>
+                                    <select id="paramWinShutters" class="floor-select m-0 text-blue-900 font-bold">
+                                        <option value="none" selected>None</option>
+                                        <option value="z_brace">Z-brace (traditional)</option>
+                                        <option value="louvres">Louvres (southern)</option>
+                                        <option value="panels">Raised panels</option>
+                                        <option value="boards">Plain boards</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="control-label">Shutter colour</label>
+                                    <input type="color" id="paramWinShutterColor" value="#1e404f" class="h-6 w-full p-0 border-0 rounded cursor-pointer bg-transparent mt-1">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-emerald-200 bg-emerald-50/30 p-2 rounded-lg border-l-4 border-l-emerald-500 shadow-sm">
+                    <div class="flex items-center justify-between mb-1 pb-1 border-b border-emerald-100">
+                        <label class="text-[11px] font-bold uppercase text-emerald-800 cursor-pointer" for="paramGable">Generate roofs</label>
+                        <input type="checkbox" id="paramGable" checked class="w-3 h-3 text-emerald-600 rounded cursor-pointer">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-2 pt-1">
+                        <div>
+                            <label class="control-label"><span>Number of gables</span><span id="gableCountVal" class="control-value">1</span></label>
+                            <input type="range" id="paramGableCount" min="1" max="5" step="1" value="1" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                            <label class="control-label">Dormer pairs</label>
+                            <span id="sideDormerCountVal" class="control-value">0</span>
+                        </div>
+                        <input type="range" id="paramSideDormerCount" min="0" max="5" step="1" value="0" class="w-full">
+                        <select id="paramSideDormerStyle" class="floor-select m-0 mt-2 font-bold text-emerald-900">
+                            <option value="shed" selected>Type: shed dormer (low pitch)</option>
+                            <option value="eyebrow">Type: eyebrow dormer</option>
+                            <option value="hip">Type: hipped dormer</option>
+                            <option value="triangle">Type: pointed gable dormer</option>
+                            <option value="round">Type: round-arched dormer</option>
+                        </select>
+                        <div class="mt-2 pt-2 border-t border-emerald-100/50">
+                            <label class="control-label text-emerald-700"><span>Position (X)</span><span id="sideDormerXVal" class="control-value">0</span></label>
+                            <input type="range" id="paramSideDormerX" min="-5" max="35" step="1" value="0" class="w-full" title="Move dormers inward/outward">
+                        </div>
+                        </div>
+                        <div class="col-span-2 grid grid-cols-2 gap-2 border-t border-emerald-100 pt-2 mt-1">
+                            <div>
+                                <label class="control-label"><span>Overhang</span><span id="roofOverVal" class="control-value">60</span></label>
+                                <input type="range" id="paramRoofOverhang" min="0" max="60" step="5" value="60" class="w-full">
+                            </div>
+                            <div>
+                                <label class="control-label"><span>Eaves height</span><span id="corniceHVal" class="control-value">30</span></label>
+                                <input type="range" id="paramCorniceHeight" min="10" max="100" step="5" value="30" class="w-full">
+                            </div>
+                            <div class="col-span-2">
+                                <label class="control-label text-emerald-800">Eaves cornice</label>
+                                <select id="paramCornice" class="floor-select">
+                                    <option value="none">Braces</option>
+                                    <option value="knee_braces">Curved knee braces</option>
+                                    <option value="brackets">Brackets</option>
+                                    <option value="stepped">Stepped</option>
+                                    <option value="carved_cove">Carved cove</option>
+                                    <option value="beam_end_pentagon">Beam ends (pointed / Gothic)</option>
+                                    <option value="beam_end_pointed">Beam ends (heavy / blunt)</option>
+                                    <option value="beam_end_square">Beam ends (robust square)</option>
+                                    <option value="beam_end_round">Beam ends (broad and rounded)</option></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="gableControlsContainer" class="flex flex-col gap-2 mt-1"></div>
+                </div>
+                <div class="border border-teal-200 bg-teal-50/30 p-2 rounded-lg border-l-4 border-l-teal-500 shadow-sm">
+                    <div class="flex items-center justify-between mb-1 pb-1 border-b border-teal-100">
+                        <label class="text-[11px] font-bold uppercase text-teal-800 cursor-pointer" for="toggleDormer">Cross-gable (wall dormer)</label>
+                        <div class="flex items-center gap-2">
+                            <label class="text-[9px] text-teal-700 uppercase font-bold cursor-pointer" for="paramDormerWin">Windows</label>
+                            <input type="checkbox" id="paramDormerWin" checked class="w-3 h-3 text-teal-600 rounded cursor-pointer">
+                            <div class="w-px h-3 bg-teal-300 mx-1"></div>
+                            <input type="checkbox" id="toggleDormer" checked class="w-3 h-3 text-teal-600 rounded focus:ring-teal-500 cursor-pointer">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-1 pt-1">
+                        <select id="paramDormerShape" class="floor-select col-span-2 font-bold bg-white">
+                            <option value="gable" selected>Roof: gable roof</option>
+                            <option value="half_hip">Roof: half-hipped roof (subtle)</option><option value="jerkinhead">Roof: jerkinhead roof</option>
+                            <option value="mansard">Roof: mansard roof</option>
+                            <option value="stepped_gable">Gable: stepped gable</option>
+                            <option value="baroque">Gable: Baroque curve</option>
+                        </select>
+                    </div>
+                    <div id="dormerStepCont" class="grid grid-cols-2 gap-2 mb-1 pt-1 border-t border-teal-100 hidden">
+                        <div>
+                            <label class="control-label text-teal-700"><span>Steps</span><span id="dormerStepsVal" class="control-value">5</span></label>
+                            <input type="range" id="paramDormerSteps" min="1" max="12" step="1" value="5" class="w-full">
+                        </div>
+                        <div>
+                            <label class="control-label text-teal-700"><span>Height</span><span id="dormerStepHVal" class="control-value">0.95</span></label>
+                            <input type="range" id="paramDormerStepHeight" min="0.1" max="1.5" step="0.05" value="0.95" class="w-full">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-1 border-t border-teal-100 pt-1 mt-1">
+                        <div>
+                            <label class="control-label"><span>Width</span><span id="dormerWVal" class="control-value">4.5</span></label>
+                            <input type="range" id="paramDormerW" min="0.5" max="9" step="0.5" value="4.5" class="w-full">
+                        </div>
+                        <div>
+                            <label class="control-label"><span>Wall height</span><span id="dormerHVal" class="control-value">0.60x</span></label>
+                            <input type="range" id="paramDormerH" min="0.1" max="2.5" step="0.05" value="0.60" class="w-full">
+                        </div>
+                        <div class="col-span-1">
+                            <label class="control-label"><span>Roof pitch</span><span id="dormerPitchVal" class="control-value">1.2</span></label>
+                            <input type="range" id="paramDormerPitch" min="0.5" max="2.5" step="0.1" value="1.2" class="w-full">
+                        </div>
+                        <div class="col-span-1">
+                            <label class="control-label"><span>Gable tiers</span><span id="dormerTiersVal" class="control-value">2</span></label>
+                            <input type="range" id="paramDormerTiers" min="1" max="4" step="1" value="2" class="w-full">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mt-1">
+                        <select id="paramDormerStyle" class="floor-select m-0"></select>
+                        <select id="paramDormerGable" class="floor-select m-0"></select>
+                    </div>
+                    <div id="dormerArchCont" class="grid grid-cols-2 gap-2 mt-1 pt-1 border-t border-teal-100 hidden">
+                        <div><label class="control-label text-amber-600"><span>Arches</span><span id="dormerArchVal" class="control-value">3</span></label><input type="range" id="paramDormerArchCount" min="1" max="12" value="3" class="w-full"></div>
+                        <div><label class="control-label text-amber-600">Shape</label>
+                            <select id="paramDormerArchType" class="floor-select m-0">
+                                <option value="round" selected>Round</option>
+                                <option value="pointed">Pointed</option>
+                                <option value="basket">Basket arch</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-[7] min-w-[280px] flex flex-col gap-3">
+                <div class="bg-slate-100 p-2 rounded-lg border border-slate-200 shadow-sm">
+                    <h3 class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2 ml-1 flex justify-between items-center">Façade storeys 📜</h3>
+                    <div id="floorControlsContainer" class="flex flex-col gap-2"></div>
+                </div>
+                <div class="border border-sky-200 bg-sky-50/30 p-2 rounded-lg border-l-4 border-l-sky-500 shadow-sm">
+                    <div class="flex items-center justify-between mb-1 pb-1 border-b border-sky-100">
+                        <label class="text-[11px] font-bold uppercase text-sky-800 cursor-pointer" for="paramPlinth">Base / plinth level</label>
+                        <input type="checkbox" id="paramPlinth" checked class="w-3 h-3 text-sky-600 rounded cursor-pointer">
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mb-2 pt-1">
+                        <div class="col-span-3">
+                            <label class="control-label"><span>Base height</span><span id="plinthHVal" class="control-value">40</span></label>
+                            <input type="range" id="paramPlinthH" min="10" max="250" step="5" value="40" class="w-full">
+                        </div>
+                        <div>
+                            <label class="control-label">Base type</label>
+                            <select id="paramPlinthStyle" class="floor-select m-0">
+                                <option value="stone_straight" selected>Stone (vertical)</option>
+                                <option value="stone_battered">Battered masonry base</option>
+                                <option value="timber_posts">Timber posts (open hall)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="control-label">Corner quoins</label>
+                            <select id="paramPlinthQuoins" class="floor-select m-0">
+                                <option value="none" selected>None</option>
+                                <option value="rustic">Rusticated / medieval</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="control-label">Ruind masonry</label>
+                            <select id="paramRuin" class="floor-select m-0 text-sky-900 font-bold">
+                                <option value="none" selected>No</option>
+                                <option value="overlay">Yes (overlay)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mb-1 pt-1 pb-1 border-b border-sky-100 border-t">
+                        <label class="text-[11px] font-bold uppercase text-sky-800">Ground-floor door / gate</label>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-2 pt-1">
+                        <div>
+                            <label class="control-label">Door type</label>
+                            <select id="paramDoorType" class="floor-select m-0">
+                                <option value="none">None</option>
+                                <option value="single_door" selected>Single door</option>
+                                <option value="double_gate">Double gate</option>
+                                <option value="round_arch">Round-arched gate</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="control-label">Surround</label>
+                            <select id="paramDoorFrame" class="floor-select m-0">
+                                <option value="timber">Timber surround</option>
+                                <option value="stone">Stone surround</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2">
+                            <label class="control-label"><span>Bay position</span><span id="doorPosVal" class="control-value">5</span></label>
+                            <input type="range" id="paramDoorPos" min="1" max="10" step="1" value="5" class="w-full">
+                        </div>
+                            <div class="col-span-2 border-t border-sky-100 pt-2 mt-1">
+                            <label class="control-label">Ground-floor corner projection</label>
+                            <div class="flex gap-1">
+                                <select id="paramGroundCorners" class="floor-select m-0 flex-1">
+                                    <option value="straight" selected>Straight (standard)</option>
+                                    <option value="curved">Curved</option>
+                                    <option value="chamfered">Chamfered</option>
+                                    <option value="pier">Renaissance pier</option>
+                                    <option value="interlocked">Interlocked (historic)</option>
+                                </select>
+                                <select id="paramGroundCornersSide" class="floor-select m-0 w-[60px] px-0 text-center" title="Projection side">
+                                    <option value="both" selected>L + R</option>
+                                    <option value="left">Left only</option>
+                                    <option value="right">Right only</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+        <div id="resizer">
+            <div class="resizer-line"></div>
+        </div>
+        <main class="flex-1 p-4 flex flex-col bg-slate-200/50 min-h-0 min-w-[300px]">
+            <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-300 flex-1 flex flex-col min-h-0">
+                <div id="canvas-wrapper" class="relative">
+                    <canvas id="timberGridCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+<button id="btnOpenInfo" class="fixed bottom-5 right-5 w-12 h-12 bg-slate-800 text-white rounded-full shadow-lg border-2 border-slate-600 flex items-center justify-center font-serif italic text-2xl hover:bg-slate-700 hover:scale-110 transition-transform z-40" title="Project information">
+        i
+    </button>
+    <div id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" class="fixed inset-0 bg-slate-900/70 hidden items-center justify-center z-50 backdrop-blur-sm opacity-0 transition-opacity duration-300 overflow-y-auto">
+        <div id="infoModalContent" class="bg-white rounded-xl shadow-2xl max-w-xl p-8 space-y-4 transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto">
+            <button id="btnCloseInfo" aria-label="Close project information" class="float-right text-xl">×</button>
+            <h2 id="infoModalTitle" class="text-2xl font-bold">TimberGrid Studio</h2>
+            <p>Designed by <a class="underline" href="https://github.com/brajesh31-dev">Brajesh Kumar</a>.</p>
+            <p>Design timber-frame facades, save editable JSON files and export PNG images. These sketches are visual concepts. Consult a qualified professional before planning construction.</p>
+            <p>Report problems through <a class="underline" href="https://github.com/brajesh31-dev/timbergrid-studio/issues">GitHub Issues</a> and include reproduction steps.</p>
+            <a class="underline" href="https://github.com/brajesh31-dev/timbergrid-studio">Source code and MIT license</a>
+        </div>
+    </div>
+</body>
+</html>

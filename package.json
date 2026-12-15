@@ -1,0 +1,28 @@
+{
+  "name": "timbergrid-studio",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.1",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.7",
+    "vitest": "^4.0.15"
+  },
+  "author": "Brajesh Kumar (https://github.com/brajesh31-dev)",
+  "homepage": "https://brajesh31-dev.github.io/timbergrid-studio/",
+  "repository": "https://github.com/brajesh31-dev/timbergrid-studio",
+  "license": "MIT"
+}
