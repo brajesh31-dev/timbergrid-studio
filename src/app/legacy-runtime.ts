@@ -1,7 +1,7 @@
 // @ts-nocheck
 /* eslint-disable */
 // Kept behavior-first for v0.7 parity; smaller render modules can replace this incrementally.
-import { normalizeLegacyState } from '../model/generator-state';
+import { normalizeLegacyState, parseGeneratorStateJson } from '../model/generator-state';
 import { corniceDecorOptions, renderSelectOptions } from '../model/render-options';
 
 export function bootTimberGridStudio(): void {
@@ -381,7 +381,7 @@ export function bootTimberGridStudio(): void {
               winShutters: getVal("paramWinShutters", "none"), winShutterColor: getVal("paramWinShutterColor", "#1e404f"), globalDecor: getVal("paramGlobalDecor", "0"), decorScheme: getVal("paramDecorScheme", "hist1"),
               warp: uiWarp.value, asym: uiAsym.value, turretW: uiTurretW.value, turretStyle: uiTurretStyle.value,
               turretRoofStyle: getVal('paramTurretRoofStyle', 'pointed'),
-              timberPreset: uiColorPreset.value, plasterColor: uiCustomPlaster.value, plasterColor2: getVal('customPlaster2', '#e2d5c3'),
+              timberPreset: uiColorPreset.value, timberColor: getVal('customTimber', '#2d1b15'), plasterColor: uiCustomPlaster.value, plasterColor2: getVal('customPlaster2', '#e2d5c3'),
               stoneColor: getVal('customStone', '#94a3b8'), turretRoofColor: uiCustomTurretRoof.value,
               gableColor: uiCustomGable.value, turretColor: uiCustomTurret.value, dormerColor: uiCustomDormer.value,
               cam: { zoom: camZoom, panX: camPanX, panY: camPanY }, floors: savedFloorStates, gables: savedGableStates
@@ -404,14 +404,13 @@ export function bootTimberGridStudio(): void {
               resizeCanvas();
           });
       btnImport.addEventListener('change', (e) => {
-          const file = e.target.files[0]; if(!file) return; const reader = new FileReader();
-          reader.onload = (e) => {
-              try {
-                  const config = JSON.parse(e.target.result);
-                  loadState(config);
-              } catch(err) { alert("Could not load the configuration."); console.error(err); }
-          };
-          reader.readAsText(file); e.target.value = '';
+          const file = e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          if (file.size > 256 * 1024) { alert("Choose a TimberGrid configuration under 256 KB."); return; }
+          file.text()
+              .then(text => loadState(parseGeneratorStateJson(text)))
+              .catch(() => alert("Could not load the configuration. Choose a valid TimberGrid JSON file."));
       });
       uiCols.addEventListener('input', (e) => { let maxCols = parseInt(e.target.value); uiDoorPos.max = maxCols; if(parseInt(uiDoorPos.value) > maxCols) { uiDoorPos.value = maxCols; updateVal('doorPosVal', maxCols); } });
       function initFloorControls(preserveState = false) {
@@ -3087,12 +3086,19 @@ export function bootTimberGridStudio(): void {
           setVal('paramWinShutterColor', data.winShutterColor); setVal('paramGlobalDecor', data.globalDecor || '0'); setVal('paramDecorScheme', data.decorScheme || 'hist1'); setVal('paramWarp', data.warp);
           setVal('paramAsym', data.asym); setVal('paramTurretW', data.turretW);
           setVal('paramTurretStyle', data.turretStyle); setVal('paramTurretRoofStyle', data.turretRoofStyle);
-          setVal('colorPreset', data.timberPreset); setVal('customPlaster', data.plasterColor);
+          setVal('colorPreset', data.timberPreset);
+          if (data.timberColor) setVal('customTimber', data.timberColor);
+          setVal('customPlaster', data.plasterColor);
           setVal('customPlaster2', data.plasterColor2); setVal('customStone', data.stoneColor);
           setVal('customTurretRoof', data.turretRoofColor); setVal('customGable', data.gableColor);
           setVal('customTurret', data.turretColor); setVal('customDormer', data.dormerColor);
           if (data.cam) {
-              try { camZoom = data.cam.zoom; camPanX = data.cam.panX; camPanY = data.cam.panY; } catch(e){}
+              camZoom = Math.max(0.1, Math.min(5, data.cam.zoom));
+              camPanX = data.cam.panX;
+              camPanY = data.cam.panY;
+              uiCamZoom.value = camZoom;
+              uiCamPanX.value = camPanX;
+              uiCamPanY.value = camPanY;
           }
           savedFloorStates = JSON.parse(JSON.stringify(data.floors || []));
           savedGableStates = JSON.parse(JSON.stringify(data.gables || []));
@@ -3101,13 +3107,6 @@ export function bootTimberGridStudio(): void {
           try { initGableControls(false); } catch(e){}
           if (typeof updateAndGenerate === 'function') updateAndGenerate();
           if (typeof resizeCanvas === 'function') resizeCanvas();
-          window.addEventListener('resize', resizeCanvas);
-          const wrapper = document.getElementById('canvas-wrapper');
-          if (wrapper) {
-              new ResizeObserver(() => {
-                  requestAnimationFrame(resizeCanvas);
-              }).observe(wrapper);
-          }
       }
       const startLegacyApp = () => {
           populateStyles();
