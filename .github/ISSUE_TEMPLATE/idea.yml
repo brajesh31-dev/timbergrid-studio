@@ -1,0 +1,23 @@
+name: Design workflow improvement
+description: Suggest an improvement to a facade workflow, drawing output, or accessibility.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to design or verify?
+      description: Describe the outcome instead of starting with a particular implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Where does the current editor get in the way?
+      description: Mention the controls or workflow you already tried and whether the need is keyboard, touch or desktop-specific.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: What would a successful change look like?
+      description: Screenshots are welcome when you have the right to share them.
