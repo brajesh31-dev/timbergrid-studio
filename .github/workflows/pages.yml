@@ -25,6 +25,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: npm ci
       - run: npm test
+      - name: Verify documentation links
+        run: node scripts/check-docs.mjs
       - run: npm run build
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run smoke
