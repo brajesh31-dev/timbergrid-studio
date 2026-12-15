@@ -110,3 +110,23 @@ describe('generator state compatibility', () => {
     });
   });
 });
+
+describe('import validation', () => {
+  it('rejects non-project envelopes and invalid floor, gable or camera structures', () => {
+    for (const malformed of ['null', '[]', '"text"', '{"floors":[null]}', '{"gables":{}}', '{"cam":[]}']) {
+      expect(() => parseGeneratorStateJson(malformed)).toThrow();
+    }
+    expect(() => parseGeneratorStateJson(JSON.stringify({floors: Array.from({length: 11}, () => ({}))}))).toThrow();
+  });
+
+  it('falls back on invalid drawing numbers without losing valid finishes or controls', () => {
+    const state = parseGeneratorStateJson(JSON.stringify({
+      timberColor: '#834a29',
+      floors: [{ height: 'nonnumeric', overhang: '22', decorH: '900', arches: '-1' }],
+      gables: [{ pitch: '1.5', steps: true, stepHeight: 'missing', tiers: {} }]
+    }));
+    expect(state.timberColor).toBe('#834a29');
+    expect(state.floors).toMatchObject([{height: '1.7', overhang: '22', decorH: '30', arches: '4'}]);
+    expect(state.gables).toMatchObject([{pitch: '1.5', steps: '5', stepHeight: '0.95', tiers: '2'}]);
+  });
+});
