@@ -79,7 +79,7 @@ npm run smoke
 
 The production build type-checks the code and compiles three HTML entry points. Playwright starts a preview at port 4187, tests the compiled editor and demos, and closes its server at the end. Browser dependencies may already be present on a development machine; in that case omit `--with-deps`. `npm run preview` is intended for local verification, not as a public hosting server.
 
-The [Pages workflow](.github/workflows/pages.yml) tests and deploys the build after pushes to `main`. Pages needs **GitHub Actions** selected as its source. Use a static web server and the same base prefix for self-hosting, or rebuild with a configuration that matches the destination.
+The [Pages workflow](.github/workflows/pages.yml) tests and deploys the build after pushes to `main`. The [pull-request workflow](.github/workflows/ci.yml) also checks dependencies, the browser, and whether committed build output matches source without deploying it. Pages needs **GitHub Actions** selected as its source. Use a static web server and the same base prefix for self-hosting, or rebuild with a configuration that matches the destination.
 
 ## Repository guide
 
@@ -101,7 +101,8 @@ The [Pages workflow](.github/workflows/pages.yml) tests and deploys the build af
 - [Project format and compatibility](docs/project-format.md) for JSON exports and migrations.
 - [Accessibility](docs/accessibility.md) for controls, current limits and testing.
 - [Troubleshooting](docs/troubleshooting.md) for Canvas, JSON, PNG and local-preview failures.
-- [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md) for feedback and maintenance.
+- [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), and [Privacy](docs/privacy.md) for feedback, maintenance, and local files.
+- [Changelog](CHANGELOG.md) for changes and current version context.
 - [Licensing and attribution](docs/licensing-attribution.md) and the [v0.7 refactor handoff](docs/handoff-v0.7-refactor.md) for context.
 
 ## License and limitations
