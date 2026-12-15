@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 310" role="img" aria-labelledby="title desc">
+  <title id="title">TimberGrid elevation sheet</title>
+  <desc id="desc">An original illustrative elevation with roof silhouette, timber bracing, infill and plinth. It is not a structural drawing.</desc>
+  <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8c7750" opacity=".24"/></pattern></defs>
+  <rect width="1152" height="310" rx="16" fill="#f2e9d4"/>
+  <rect x="13" y="13" width="1126" height="284" rx="9" fill="url(#grid)" stroke="#8a7453"/>
+  <g fill="#493723">
+    <text x="47" y="57" font-family="monospace" font-size="15" letter-spacing="4">TIMBERGRID STUDIO  /  ELEVATION STUDIES</text>
+    <text x="44" y="135" font-family="Georgia,serif" font-size="54">Build the rhythm first.</text>
+    <text x="47" y="176" font-family="system-ui,sans-serif" font-size="20">Explore frame, infill, openings and roofline.</text>
+    <text x="47" y="244" font-family="monospace" font-size="15" letter-spacing="2">DRAFT   /   COMPARE   /   EXPORT</text>
+  </g>
+  <path d="M756 126L903 52L1048 126H756Z" fill="#7b4737" stroke="#4f3226" stroke-width="6"/>
+  <path d="M781 126H1023V245H781Z" fill="#e6d9b5" stroke="#4f3226" stroke-width="7"/>
+  <path d="M764 245H1040V267H764Z" fill="#8a8171" stroke="#4f3226" stroke-width="5"/>
+  <path d="M784 183H1021M852 126V244M945 126V244M784 128L852 182M852 184L784 243M945 183L1021 129M945 184L1021 242M903 57V122" fill="none" stroke="#4f3226" stroke-width="7"/>
+  <path d="M873 142H924V168H873ZM883 203H916V244H883Z" fill="#527170" stroke="#4f3226" stroke-width="4"/>
+  <path d="M899 142V169M875 155H924" stroke="#f2e9d4" stroke-width="2"/>
+  <path d="M718 125H750M718 183H770M718 246H750M1049 126H1088M1047 247H1088" stroke="#7b634a" stroke-dasharray="4 5"/>
+  <text x="755" y="287" font-family="monospace" font-size="12" letter-spacing="1" fill="#493723">ILLUSTRATIVE CONCEPT  /  NOT TO SCALE</text>
+</svg>
