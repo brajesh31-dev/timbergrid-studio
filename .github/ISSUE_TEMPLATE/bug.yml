@@ -1,0 +1,41 @@
+name: Editor or demo bug
+description: Report an issue you can see in the editor, an example, or a download.
+title: "[Bug] "
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Main editor
+        - Basic demo
+        - Advanced demo
+        - JSON import or export
+        - Save image / PNG
+        - Local build or deployment
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device, and editor URL
+      description: Include the exact browser version if available.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a small anonymized JSON file only if needed.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected versus actual result
+      description: If relevant, describe the tool, viewport, or accessibility setting involved.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Do not include private designs, secrets or undisclosed security findings. Report security findings privately using SECURITY.md.
