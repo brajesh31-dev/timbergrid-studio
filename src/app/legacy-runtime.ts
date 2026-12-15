@@ -390,18 +390,29 @@ export function bootTimberGridStudio(): void {
       btnExport.addEventListener('click', () => { const blob = new Blob([getCurrentStateJSON()], {type: "application/json"}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `timbergrid-studio_config_${new Date().toISOString().slice(0,10).replace(/-/g,"")}.json`; a.click(); URL.revokeObjectURL(url); });
       btnExportImg.addEventListener('click', () => {
               const tempZoom = camZoom, tempPanX = camPanX, tempPanY = camPanY;
-              camZoom = 1.0; camPanX = 0; camPanY = 0;
-              const exportDpr = 4;
-              const padding =  150 ;
-              canvas.width = (virtualBounds.w + padding * 2) * exportDpr;
-              canvas.height = (virtualBounds.h + padding * 2) * exportDpr;
-              renderModel(exportDpr, true);
-              const a = document.createElement('a');
-              a.href = canvas.toDataURL("image/png");
-              a.download = `timbergrid-studio_image_${new Date().toISOString().slice(0,10).replace(/-/g,"")}.png`;
-              a.click();
-              camZoom = tempZoom; camPanX = tempPanX; camPanY = tempPanY;
-              resizeCanvas();
+              try {
+                  const padding = 150;
+                  const width = virtualBounds.w + padding * 2;
+                  const height = virtualBounds.h + padding * 2;
+                  // Preserve framing while limiting the backing canvas on oversized facades.
+                  const exportDpr = Math.min(4, 4095 / Math.max(width, height), Math.sqrt(12000000 / (width * height)));
+                  if (!Number.isFinite(exportDpr) || exportDpr <= 0) throw new Error('Invalid drawing size');
+                  camZoom = 1; camPanX = 0; camPanY = 0;
+                  canvas.width = Math.ceil(width * exportDpr);
+                  canvas.height = Math.ceil(height * exportDpr);
+                  renderModel(exportDpr, true);
+                  const png = canvas.toDataURL('image/png');
+                  if (!png.startsWith('data:image/png;base64,')) throw new Error('PNG encoding failed');
+                  const a = document.createElement('a');
+                  a.href = png;
+                  a.download = `timbergrid-studio_image_${new Date().toISOString().slice(0,10).replace(/-/g,"")}.png`;
+                  a.click();
+              } catch {
+                  alert('The drawing could not be saved as a PNG. Export JSON to keep your design.');
+              } finally {
+                  camZoom = tempZoom; camPanX = tempPanX; camPanY = tempPanY;
+                  resizeCanvas();
+              }
           });
       btnImport.addEventListener('change', (e) => {
           const file = e.target.files[0];
