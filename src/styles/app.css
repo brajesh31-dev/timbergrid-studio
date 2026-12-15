@@ -141,3 +141,10 @@ body { height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
         .ts-dropdown .option { padding: 3px 8px; }
         .ts-dropdown .option.active { background-color: #e2e8f0; color: #0f172a; }
         #resizer { touch-action: none; }
+
+/* Keep the visible import control's focus cue while its native input is offscreen. */
+.import-file:focus-within { outline: 2px solid #fff; outline-offset: 3px; }
+.control-value { color: #475569; }
+@media (prefers-reduced-motion: reduce) {
+    .app-header *, #resizer, #infoModal { transition: none !important; }
+}
